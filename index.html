@@ -1811,7 +1811,7 @@ body{font-family:Roboto,system-ui,sans-serif}
         confirmPinLbl: 'दोबारा नया PIN',
         changePinBtn: 'PIN बदलें',
         backupHeading: 'डेटा बैकअप / रिस्टोर',
-        exportBtn: 'बैकअप डाउनलोड',
+        exportBtn: 'बैकअप PDF डाउनलोड करें',
         importBtn: 'बैकअप रिस्टोर',
         emptyOverdueDash: 'कोई 7+ दिन पुराना उधार नहीं है ',
         emptyTxn: 'अभी कोई बिल या जमा एंट्री नहीं है।',
@@ -4632,6 +4632,175 @@ document.getElementById('recGo').onclick = async () => {
   show(0);
 }
 document.getElementById('codeDone').textContent = 'अगला';
+</script>
+<style>
+#forgotPage{position:fixed;inset:0;z-index:20000;overflow-y:auto;background:var(--card,#fff);color:var(--text,#0f172a);padding:20px 16px}
+html[data-theme=dark] #forgotPage{background:#0B1020}
+#forgotPage>div{max-width:420px;margin:auto}
+#forgotPage label{display:block;font-weight:700;margin:16px 0 4px}
+#forgotPage input{width:100%;box-sizing:border-box;font:inherit;padding:12px}
+#forgotPage #recGo{margin-top:18px}
+</style>
+<div id="forgotPage" style="display:none"><div>
+  <button type="button" id="forgotBack" style="background:none;border:0;color:#1565FF;font:700 15px Roboto,system-ui,sans-serif;padding:8px 0">वापस</button>
+  <h2>PIN भूल गए?</h2><p>PIN लगाते समय लिखा हुआ रिकवरी कोड भरें और नया PIN बनाएँ।</p>
+</div></div>
+<script>
+/* ---- PIN भूल गए: अलग पेज ---- */
+{
+  const $ = (id) => document.getElementById(id);
+  const page = $('forgotPage'), box = $('forgotBox'), msg = $('helpMsg');
+  page.firstElementChild.append(box);
+  box.insertAdjacentElement('afterend', document.createElement('div')).id = 'forgotMsgSpot';
+  $('recCode').insertAdjacentHTML('beforebegin', '<label for="recCode">8 अंकों का रिकवरी कोड</label>');
+  $('recNew').insertAdjacentHTML('beforebegin', '<label for="recNew">नया 4 अंकों का PIN</label>');
+  $('recCode').inputMode = 'numeric';
+  const home = $('pinHelp');
+  const close = () => { page.style.display = 'none'; box.hidden = true; msg.textContent = ''; home.append(msg); };
+  $('forgotBtn').onclick = () => {
+    if (!state.recovery) { msg.textContent = 'रिकवरी कोड पहले से नहीं बनाया गया था, इसलिए PIN यहाँ से नहीं बदल सकता। ऐप का डेटा साफ़ न करें।'; return; }
+    $('recCode').value = $('recNew').value = msg.textContent = '';
+    box.hidden = false;
+    $('forgotMsgSpot').append(msg);
+    page.style.display = '';
+  };
+  $('forgotBack').onclick = close;
+  const forgotInit = initPinScreen;
+  initPinScreen = function () { close(); forgotInit(); };
+}
+
+/* ---- बैकअप: पढ़ने लायक PDF, जिसके अंदर डेटा भी रहता है ---- */
+const MARK = '%MYSHOPDATA:';
+const toB64 = (text) => { const bytes = new TextEncoder().encode(text); let out = ''; for (let i = 0; i < bytes.length; i += 8192) out += String.fromCharCode(...bytes.subarray(i, i + 8192)); return btoa(out); };
+const fromB64 = (b64) => new TextDecoder().decode(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)));
+
+function reportPages() {
+  const W = 1240, H = 1754, pages = [];
+  let g, y;
+  const newPage = () => {
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+    pages.push(cv); y = 90;
+  };
+  const put = (text, x, size = 26, color = '#111', align = 'left', max = 760, bold = false) => {
+    g.font = `${bold ? 'bold ' : ''}${size}px sans-serif`; g.fillStyle = color; g.textAlign = align; g.fillText(text, x, y, max);
+  };
+  const row = (left, right = '', opt = {}) => {
+    if (y > H - 90) newPage();
+    put(left, opt.indent ? 100 : 60, opt.size || 26, opt.color || '#111', 'left', right ? 800 : 1100, opt.bold);
+    if (right) put(right, W - 60, opt.size || 26, opt.color || '#111', 'right', 320, opt.bold);
+    y += (opt.size || 26) + 16;
+  };
+  const heading = (text) => {
+    if (y > H - 220) newPage();
+    y += 24; g.fillStyle = '#0A2EBD'; g.fillRect(50, y - 36, W - 100, 52);
+    put(text, 66, 28, '#fff', 'left', 1100, true); y += 56;
+  };
+  const rs = (n) => '₹' + Number(n).toLocaleString('en-IN');
+  const when = (t) => new Date(t).toLocaleDateString('en-IN');
+  const how = { Cash: 'कैश', Online: 'ऑनलाइन', Udhar: 'उधार' };
+  const all = [...state.customers, ...(state.deletedCustomers || [])];
+  const nameOf = (id) => all.find((c) => c.id === id)?.name || '';
+  const s = state.settings;
+
+  newPage();
+  row(s.shopName || 'My Shop', '', { size: 46, bold: true, color: '#0A2EBD' });
+  if (s.shopAddr) row(s.shopAddr);
+  if (s.shopPhone) row('मोबाइल: ' + s.shopPhone);
+  row('बैकअप की तारीख: ' + new Date().toLocaleString('en-IN'), '', { color: '#555' });
+  heading('कुल हिसाब');
+  const t = state.totals;
+  row('कैश', rs(t.cash)); row('ऑनलाइन', rs(t.online)); row('उधार बाकी', rs(t.udhar), { color: '#E53935' });
+  row('कुल रकम', rs(Number((t.cash + t.online + t.udhar).toFixed(2))), { bold: true, size: 30 });
+  heading(`ग्राहक (${state.customers.length})`);
+  state.customers.forEach((c, i) => row(`${i + 1}. ${c.name}${c.tag ? ` (${c.tag})` : ''}  ${c.phone || ''}`, 'बाकी ' + rs(getCustomerStats(c.id).balance)));
+  heading(`बिल (${state.bills.length})`);
+  for (const b of state.bills) {
+    row(`#${b.billNo}  ${when(b.createdAt)}  ${nameOf(b.customerId)}  [${how[b.mode]}]${b.cancelled ? '  रद्द' : ''}`, rs(b.total), { bold: true });
+    for (const it of b.items) row(`${it.name}  (${it.qty} × ${rs(it.price)})`, '', { indent: true, size: 22, color: '#444' });
+    if (b.paidNow) row(`बिल के समय जमा: ${rs(b.paidNow)}`, '', { indent: true, size: 22, color: '#444' });
+  }
+  heading(`जमा रकम (${state.payments.length})`);
+  for (const p of state.payments) row(`${when(p.createdAt)}  ${nameOf(p.customerId)}  [${how[p.mode]}]`, rs(p.amount), { color: '#0B8F45' });
+  heading(`सामान के दाम (${state.products.length})`);
+  for (const p of state.products) row(`${p.name}${p.barcode ? '  (' + p.barcode + ')' : ''}`, rs(p.price));
+  return pages;
+}
+
+function backupFile() {
+  const { pin, recovery, ...data } = state;
+  data.backupAt = Date.now();
+  const enc = new TextEncoder(), parts = [], offsets = [];
+  let size = 0;
+  const add = (x) => { const bytes = typeof x === 'string' ? enc.encode(x) : x; parts.push(bytes); size += bytes.length; };
+  const obj = (n, body) => { offsets[n] = size; add(`${n} 0 obj\n`); body(); add('\nendobj\n'); };
+  const pages = reportPages();
+  add('%PDF-1.4\n');
+  add(MARK + toB64(JSON.stringify(data)) + '\n');
+  obj(1, () => add('<< /Type /Catalog /Pages 2 0 R >>'));
+  obj(2, () => add(`<< /Type /Pages /Count ${pages.length} /Kids [${pages.map((_, i) => `${3 + i * 3} 0 R`).join(' ')}] >>`));
+  pages.forEach((cv, i) => {
+    const n = 3 + i * 3;
+    const jpg = Uint8Array.from(atob(cv.toDataURL('image/jpeg', 0.85).split(',')[1]), (c) => c.charCodeAt(0));
+    const draw = 'q 595 0 0 842 0 0 cm /I Do Q';
+    obj(n, () => add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /I ${n + 2} 0 R >> >> /Contents ${n + 1} 0 R >>`));
+    obj(n + 1, () => add(`<< /Length ${draw.length} >>\nstream\n${draw}\nendstream`));
+    obj(n + 2, () => { add(`<< /Type /XObject /Subtype /Image /Width ${cv.width} /Height ${cv.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`); add(jpg); add('\nendstream'); });
+  });
+  const xref = size;
+  add(`xref\n0 ${offsets.length}\n0000000000 65535 f \n` + offsets.slice(1).map((o) => String(o).padStart(10, '0') + ' 00000 n \n').join(''));
+  add(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+  return new File(parts, `MyShop-backup-${new Date().toLocaleDateString('en-CA')}.pdf`, { type: 'application/pdf' });
+}
+const backupDone = () => { state.backupAt = Date.now(); saveState(); renderDashboard(); };
+function saveFile(file) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(file); a.download = file.name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+exportBackup = function () { saveFile(backupFile()); backupDone(); showToast('बैकअप PDF डाउनलोड हो गई'); };
+shareBackup = async function () {
+  const file = backupFile();
+  if (navigator.canShare?.({ files: [file] })) {
+    try { await navigator.share({ files: [file] }); backupDone(); return; }
+    catch (e) { if (e.name === 'AbortError') return; }
+  }
+  saveFile(file); backupDone();
+  showToast('बैकअप PDF डाउनलोड हो गई, इसे WhatsApp या Drive पर भेजें');
+};
+
+/* PDF (और पुरानी .json / .txt) बैकअप वापस लाना */
+async function loadBackup(file) {
+  let text = await file.text();
+  if (text.startsWith('%PDF')) {
+    const found = text.match(/%MYSHOPDATA:([A-Za-z0-9+/=]+)/);
+    if (!found) throw new Error('no data');
+    text = fromB64(found[1]);
+  }
+  const data = JSON.parse(text);
+  if (!data.totals || !Array.isArray(data.bills) || !Array.isArray(data.customers)) throw new Error('bad');
+  const keep = { pin: state.pin, recovery: state.recovery, noPin: state.noPin };
+  const base = getDefaultState();
+  state = { ...base, ...data, settings: { ...base.settings, ...data.settings }, pin: data.pin || keep.pin, recovery: data.recovery || keep.recovery, noPin: data.pin || keep.pin ? false : keep.noPin };
+  saveState(); applyTheme(); renderAll(); populateCustomerSelect();
+}
+importBackup = async function (e) {
+  try { await loadBackup(e.target.files[0]); closeModal('settingsModal'); showToast('बैकअप वापस आ गया'); }
+  catch (err) { showToast('यह सही बैकअप फ़ाइल नहीं है'); }
+  e.target.value = '';
+};
+document.getElementById('restoreFile').onchange = async (e) => {
+  const say = (m) => { document.getElementById('helpMsg').textContent = m; document.getElementById('obMsg').textContent = m; };
+  try {
+    await loadBackup(e.target.files[0]);
+    initPinScreen();
+    say(state.pin ? 'बैकअप आ गया। PIN डालें।' : 'बैकअप आ गया। अब नया PIN बनाएँ।');
+  } catch (err) { say('यह सही बैकअप फ़ाइल नहीं है।'); }
+  e.target.value = '';
+};
+document.querySelectorAll('#restoreFile, [onchange="importBackup(event)"]').forEach((i) => { i.accept = '.pdf,.json,.txt,application/pdf'; });
+document.querySelectorAll('[onclick="exportBackup()"]').forEach((btn) => { if (btn.closest('.modal')) btn.textContent = 'बैकअप PDF डाउनलोड करें'; });
 </script>
 </body>
 </html>
