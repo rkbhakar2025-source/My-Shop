@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="theme-color" content="#0A2EBD" />
   <meta name="description" content="Gaon ki dukaan walo ke liye poora offline My Shop: Udhar, Bill aur Rasid App." />
   <link rel="manifest" href="./manifest.json" />
   <title>My Shop</title>
@@ -1414,7 +1414,7 @@ body{font-family:Roboto,system-ui,sans-serif}
       </div>
       <video id="scannerVideo" autoplay playsinline muted></video>
       <p id="scannerMsg" class="list-meta" style="text-align:center; margin:8px 0;">
-        Point your camera at the product barcode...
+        कैमरा सामान के बारकोड के सामने रखें...
       </p>
       <div class="form-group" style="margin-top:10px;">
         <label data-i18n="manualBarcodeLbl">Or enter barcode number manually:</label>
@@ -1508,7 +1508,7 @@ body{font-family:Roboto,system-ui,sans-serif}
           <button class="btn btn-light" onclick="exportBackup()" data-i18n="exportBtn">Download Backup</button>
           <label class="btn btn-light" style="margin:0; cursor:pointer;" data-i18n="importBtn">
             Restore Backup
-            <input type="file" accept=".json" style="display:none;" onchange="importBackup(event)" />
+            <input type="file" accept=".json,.txt" style="display:none;" onchange="importBackup(event)" />
           </label>
         </div>
       </div>
@@ -1665,7 +1665,7 @@ body{font-family:Roboto,system-ui,sans-serif}
         rsCol: 'Rs.',
         totalReceipt: 'TOTAL AMOUNT:',
         paymentWord: 'Payment',
-        thankYouReceipt: 'Thank you! Please visit again',
+        thankYouReceipt: 'धन्यवाद! फिर आइए',
         totalCreditBilled: 'Total Credit Billed',
         paidWord: 'Paid',
         waRemindMsg: (amt) => `Namaste, aapke Rs.${amt} baaki hain, kripya jama kar dein. Dhanyavaad`,
@@ -1733,7 +1733,7 @@ body{font-family:Roboto,system-ui,sans-serif}
         scanBarcodeBtn: 'बारकोड स्कैन',
         prodNameLbl: 'सामान का नाम',
         prodNamePh: 'जैसे: चीनी 1kg, तेल, बिस्कुट',
-        priceLbl: 'दाम (Rs.)',
+        priceLbl: 'दाम (₹)',
         qtyLbl: 'मात्रा (गिनती)',
         addToBillBtn: '+ बिल में जोड़ें',
         billItemsTitle: 'बिल की लिस्ट',
@@ -1771,7 +1771,7 @@ body{font-family:Roboto,system-ui,sans-serif}
         waRemindBtn: 'WhatsApp याद',
         fullHistoryHeading: 'पूरी हिस्ट्री (बिल और जमा)',
         cpModalTitle: 'उधार के पैसे जमा करें',
-        cpAmtLbl: 'कितने Rs. जमा किए? *',
+        cpAmtLbl: 'कितने ₹ जमा किए? *',
         cpModeLbl: 'पैसे कैसे मिले?',
         cpNoteLbl: 'नोट (वैकल्पिक)',
         cpNotePh: 'जैसे: आधा उधार जमा',
@@ -1794,7 +1794,7 @@ body{font-family:Roboto,system-ui,sans-serif}
         barcodeNumPh: 'बारकोड नंबर (वैकल्पिक)',
         prodNameReqLbl: 'सामान का नाम *',
         prodStockPh: 'जैसे: Parle-G',
-        priceReqLbl: 'दाम (Rs.) *',
+        priceReqLbl: 'दाम (₹) *',
         saveProdBtn: 'सामान सेव करें',
         settingsTitle: 'दुकान सेटिंग',
         langLabel: 'Language / भाषा चुनें',
@@ -1837,7 +1837,7 @@ body{font-family:Roboto,system-ui,sans-serif}
         itemCol: 'सामान',
         qtyCol: 'मात्रा',
         rateCol: 'दर',
-        rsCol: 'Rs.',
+        rsCol: '₹',
         totalReceipt: 'कुल राशि:',
         paymentWord: 'भुगतान',
         thankYouReceipt: 'धन्यवाद! दोबारा ज़रूर पधारें',
@@ -2021,13 +2021,13 @@ body{font-family:Roboto,system-ui,sans-serif}
 
     function formatDate(ts) {
       const d = new Date(ts);
-      return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+      return d.toLocaleDateString('hi-IN', { day: '2-digit', month: 'short', year: 'numeric' });
     }
 
     function formatDateTime(ts) {
       const d = new Date(ts);
-      return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) +
-        ' ' + d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+      return d.toLocaleDateString('hi-IN', { day: '2-digit', month: 'short', year: 'numeric' }) +
+        ' ' + d.toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit' });
     }
 
     function showToast(msg) {
@@ -2290,7 +2290,7 @@ body{font-family:Roboto,system-ui,sans-serif}
             </div>
             <div class="list-right" style="display:flex; align-items:center; gap:8px;">
               <div class="amt-red">${formatRs(c.stats.balance)}</div>
-              <a class="btn btn-sm btn-wa" href="${getWhatsAppReminderUrl(c, c.stats.balance)}" target="_blank" rel="noopener">WA</a>
+              <a class="btn btn-sm btn-wa" href="${getWhatsAppReminderUrl(c, c.stats.balance)}" target="_blank" rel="noopener">याद भेजें</a>
             </div>
           </div>
         `).join('');
@@ -2314,7 +2314,7 @@ body{font-family:Roboto,system-ui,sans-serif}
     function renderTxnRow(entry) {
       if (entry.type === 'bill') {
         const b = entry.data;
-        const cust = state.customers.find((c) => c.id === b.customerId);
+        const cust = [...state.customers, ...(state.deletedCustomers || [])].find((c) => c.id === b.customerId);
         const ps = getBillPaymentStatus(b);
         const isHi = state.settings.lang === 'hi';
         let badgeClass = 'badge-green';
@@ -2348,7 +2348,7 @@ body{font-family:Roboto,system-ui,sans-serif}
         `;
       } else {
         const p = entry.data;
-        const cust = state.customers.find((c) => c.id === p.customerId);
+        const cust = [...state.customers, ...(state.deletedCustomers || [])].find((c) => c.id === p.customerId);
         return `
           <div class="list-item">
             <div class="list-info">
@@ -2447,7 +2447,7 @@ body{font-family:Roboto,system-ui,sans-serif}
             <div style="display:flex; gap:6px;" onclick="event.stopPropagation()">
               <button class="btn btn-sm btn-outline" style="flex:1;" onclick="openCustomerDetail('${c.id}')"><i class="i-file"></i>${isHi ? 'पूरी डिटेल' : 'Full Details'}</button>
               ${st.balance > 0 ? `<button class="btn btn-sm btn-success" style="flex:1;" onclick="activeCustomerId='${c.id}'; openCollectPaymentFromDetail();">${isHi ? 'जमा' : 'Receive'}</button>` : ''}
-              ${st.balance > 0 ? `<a class="btn btn-sm btn-wa" href="${getWhatsAppReminderUrl(c, st.balance)}" target="_blank" rel="noopener">WA</a>` : ''}
+              ${st.balance > 0 ? `<a class="btn btn-sm btn-wa" href="${getWhatsAppReminderUrl(c, st.balance)}" target="_blank" rel="noopener">याद भेजें</a>` : ''}
             </div>
           </div>
         `;
@@ -2759,8 +2759,13 @@ body{font-family:Roboto,system-ui,sans-serif}
       // उधार सीमा: ₹1000
       if (selectedPayMode === 'Udhar') {
         const due = getCustomerStats(customerId).balance;
-        const next = Number((due + total).toFixed(2));
-        if (next > 1000 && !confirm(`उधार सीमा ₹1000 से ऊपर!\nपुराना बाकी: ₹${due}\nयह बिल: ₹${total}\nकुल बाकी: ₹${next}\nफिर भी उधार दें?`)) return;
+        const next = Number((due + total - (window.splitPaid || 0)).toFixed(2));
+        const limitKey = `${customerId}:${next}`;
+        if (next > 1000 && window.limitOk !== limitKey) {
+          window.limitOk = limitKey;
+          showToast(`उधार सीमा ₹1000 से ऊपर! कुल बाकी ₹${next} होगा। फिर भी देना हो तो दोबारा "बिल बनाएँ" दबाएँ`);
+          return;
+        }
       }
 
       const bill = {
@@ -2925,7 +2930,7 @@ body{font-family:Roboto,system-ui,sans-serif}
         <div class="list-item">
           <div class="list-info">
             <div class="list-name">${escapeHtml(p.name)}</div>
-            <div class="list-meta">${p.barcode ? 'Barcode: ' + escapeHtml(p.barcode) : 'No barcode'}</div>
+            <div class="list-meta">${p.barcode ? 'बारकोड: ' + escapeHtml(p.barcode) : 'बारकोड नहीं'}</div>
           </div>
           <div class="list-right" style="display:flex; align-items:center; gap:8px;">
             <strong>${formatRs(p.price)}</strong>
@@ -3021,7 +3026,7 @@ body{font-family:Roboto,system-ui,sans-serif}
 
           <div class="rec-footer">
             ${t('thankYouReceipt')} 
-            <small>${isHi ? 'डिजिटल रसीद • My Shop' : 'Digital Receipt • My Shop'}</small>
+            <small>${isHi ? 'डिजिटल रसीद • My Shop' : 'डिजिटल रसीद • My Shop'}</small>
           </div>
         </div>
       `;
@@ -3090,7 +3095,7 @@ body{font-family:Roboto,system-ui,sans-serif}
       ctx.textAlign = 'center';
       ctx.fillStyle = '#fde68a';
       ctx.font = 'bold 20px system-ui, -apple-system, sans-serif';
-      ctx.fillText('₹  OFFICIAL RECEIPT', width / 2, 34);
+      ctx.fillText('पक्की रसीद', width / 2, 34);
 
       ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 30px system-ui, -apple-system, sans-serif';
@@ -3118,7 +3123,7 @@ body{font-family:Roboto,system-ui,sans-serif}
       ctx.textAlign = 'left';
       ctx.fillStyle = '#64748b';
       ctx.font = 'bold 11px system-ui, sans-serif';
-      ctx.fillText('RECEIPT #', padX + 16, y + 22);
+      ctx.fillText('रसीद नंबर', padX + 16, y + 22);
       ctx.fillStyle = '#0f172a';
       ctx.font = 'bold 17px system-ui, sans-serif';
       ctx.fillText('#' + bill.billNo, padX + 16, y + 44);
@@ -3126,7 +3131,7 @@ body{font-family:Roboto,system-ui,sans-serif}
       ctx.textAlign = 'right';
       ctx.fillStyle = '#64748b';
       ctx.font = 'bold 11px system-ui, sans-serif';
-      ctx.fillText('DATE & TIME', width - padX - 16, y + 22);
+      ctx.fillText('तारीख और समय', width - padX - 16, y + 22);
       ctx.fillStyle = '#0f172a';
       ctx.font = 'bold 15px system-ui, sans-serif';
       ctx.fillText(formatDateTime(bill.createdAt), width - padX - 16, y + 44);
@@ -3145,7 +3150,7 @@ body{font-family:Roboto,system-ui,sans-serif}
         ctx.textAlign = 'left';
         ctx.fillStyle = '#1565FF';
         ctx.font = 'bold 11px system-ui, sans-serif';
-        ctx.fillText('CUSTOMER', padX + 16, y + 20);
+        ctx.fillText('ग्राहक', padX + 16, y + 20);
         ctx.fillStyle = '#0f172a';
         ctx.font = 'bold 16px system-ui, sans-serif';
         ctx.fillText(cust.name, padX + 16, y + 41);
@@ -3172,12 +3177,12 @@ body{font-family:Roboto,system-ui,sans-serif}
       ctx.fillStyle = '#475569';
       ctx.font = 'bold 12px system-ui, sans-serif';
       ctx.textAlign = 'left';
-      ctx.fillText('ITEM', padX + 12, y + 21);
+      ctx.fillText('सामान', padX + 12, y + 21);
       ctx.textAlign = 'center';
-      ctx.fillText('QTY', width - 220, y + 21);
+      ctx.fillText('मात्रा', width - 220, y + 21);
       ctx.textAlign = 'right';
-      ctx.fillText('RATE', width - 132, y + 21);
-      ctx.fillText('AMOUNT', width - padX - 12, y + 21);
+      ctx.fillText('दाम', width - 132, y + 21);
+      ctx.fillText('रकम', width - padX - 12, y + 21);
       y += 34;
 
       // Table Rows
@@ -3194,9 +3199,9 @@ body{font-family:Roboto,system-ui,sans-serif}
         ctx.textAlign = 'center';
         ctx.fillText(String(it.qty), width - 220, y + 24);
         ctx.textAlign = 'right';
-        ctx.fillText('Rs.' + formatNumPlain(it.price), width - 132, y + 24);
+        ctx.fillText('₹' + formatNumPlain(it.price), width - 132, y + 24);
         ctx.font = 'bold 15px system-ui, sans-serif';
-        ctx.fillText('Rs.' + formatNumPlain(it.price * it.qty), width - padX - 12, y + 24);
+        ctx.fillText('₹' + formatNumPlain(it.price * it.qty), width - padX - 12, y + 24);
 
         ctx.strokeStyle = '#f1f5f9';
         ctx.beginPath();
@@ -3211,10 +3216,10 @@ body{font-family:Roboto,system-ui,sans-serif}
       const psC = getBillPaymentStatus(bill);
       const effModeC = psC.status === 'paid' ? psC.settledMode : bill.mode;
       const modeTheme = psC.status !== 'paid'
-        ? { bg: '#fee2e2', border: '#fca5a5', text: '#E53935', pill: psC.status === 'partial' ? `PARTIAL • Rs.${formatNumPlain(psC.remaining)} DUE` : 'UDHAR DUE' }
+        ? { bg: '#fee2e2', border: '#fca5a5', text: '#E53935', pill: psC.status === 'partial' ? `आधा जमा • ₹${formatNumPlain(psC.remaining)} बाकी` : 'उधार बाकी' }
         : effModeC === 'Online'
-          ? { bg: '#dbeafe', border: '#93c5fd', text: '#1d4ed8', pill: 'PAID ONLINE (UPI)' }
-          : { bg: '#dcfce7', border: '#86efac', text: '#0A2EBD', pill: 'PAID IN CASH' };
+          ? { bg: '#dbeafe', border: '#93c5fd', text: '#1d4ed8', pill: 'ऑनलाइन भुगतान' }
+          : { bg: '#dcfce7', border: '#86efac', text: '#0A2EBD', pill: 'कैश भुगतान' };
 
       roundRect(padX, y, innerW, 64, 14);
       ctx.fillStyle = modeTheme.bg;
@@ -3226,12 +3231,12 @@ body{font-family:Roboto,system-ui,sans-serif}
       ctx.textAlign = 'left';
       ctx.fillStyle = '#334155';
       ctx.font = 'bold 14px system-ui, sans-serif';
-      ctx.fillText('TOTAL AMOUNT', padX + 18, y + 38);
+      ctx.fillText('कुल रकम', padX + 18, y + 38);
 
       ctx.textAlign = 'right';
       ctx.fillStyle = modeTheme.text;
       ctx.font = 'bold 30px system-ui, sans-serif';
-      ctx.fillText('Rs. ' + formatNumPlain(bill.total), width - padX - 18, y + 42);
+      ctx.fillText('₹' + formatNumPlain(bill.total), width - padX - 18, y + 42);
       y += 82;
 
       // Payment status pill
@@ -3260,11 +3265,11 @@ body{font-family:Roboto,system-ui,sans-serif}
 
       ctx.fillStyle = '#334155';
       ctx.font = 'bold 15px system-ui, sans-serif';
-      ctx.fillText('Thank you! Please visit again', width / 2, y + 26);
+      ctx.fillText('धन्यवाद! फिर आइए', width / 2, y + 26);
 
       ctx.fillStyle = '#94a3b8';
       ctx.font = '12px system-ui, sans-serif';
-      ctx.fillText('Digital Receipt • My Shop', width / 2, y + 46);
+      ctx.fillText('डिजिटल रसीद • My Shop', width / 2, y + 46);
 
       // Subtle outer border
       ctx.strokeStyle = '#e2e8f0';
@@ -3346,12 +3351,12 @@ body{font-family:Roboto,system-ui,sans-serif}
       const lines = [
         `*${state.settings.shopName || 'My Shop'}*`,
         b.cancelled ? '*रद्द बिल / CANCELLED*' : '',
-        `Receipt #: ${b.billNo} | ${formatDate(b.createdAt)}`,
+        `रसीद: ${b.billNo} | ${formatDate(b.createdAt)}`,
         cust ? `Customer: ${cust.name}` : '',
         '----------------',
-        ...b.items.map((it) => `${it.name} (${it.qty} x ${formatNumPlain(it.price)}) = Rs.${formatNumPlain(it.price * it.qty)}`),
+        ...b.items.map((it) => `${it.name} (${it.qty} x ${formatNumPlain(it.price)}) = ₹${formatNumPlain(it.price * it.qty)}`),
         '----------------',
-        `*Total Amount: Rs.${formatNumPlain(b.total)}*`,
+        `*कुल रकम: ₹${formatNumPlain(b.total)}*`,
         `Payment: ${b.mode === 'Online' ? 'Online (UPI)' : (b.mode === 'Udhar' ? 'Udhar' : 'Cash')}`,
         'Thank you!'
       ].filter(Boolean);
@@ -3400,7 +3405,7 @@ body{font-family:Roboto,system-ui,sans-serif}
             </div>
             <div class="list-right" style="display:flex; align-items:center; gap:8px;">
               <div class="amt-red">${formatRs(c.stats.balance)}</div>
-              <a class="btn btn-sm btn-wa" href="${getWhatsAppReminderUrl(c, c.stats.balance)}" target="_blank" rel="noopener">WA</a>
+              <a class="btn btn-sm btn-wa" href="${getWhatsAppReminderUrl(c, c.stats.balance)}" target="_blank" rel="noopener">याद भेजें</a>
             </div>
           </div>
         `).join('');
@@ -3425,7 +3430,25 @@ body{font-family:Roboto,system-ui,sans-serif}
         el.innerHTML = `<div class="empty">${t('emptyAllHistory')}</div>`;
         return;
       }
-      el.innerHTML = entries.map(renderTxnRow).join('');
+      // तारीख के हिसाब से अलग-अलग
+      const days = new Map();
+      for (const e of entries) {
+        const key = new Date(e.ts).toDateString();
+        if (!days.has(key)) days.set(key, []);
+        days.get(key).push(e);
+      }
+      const today = new Date();
+      const yesterday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1);
+      el.innerHTML = [...days].map(([key, list]) => {
+        const day = new Date(key);
+        const label = key === today.toDateString() ? 'आज' : key === yesterday.toDateString() ? 'कल'
+          : day.toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+        const sum = (type, field) => Number(list.filter((e) => e.type === type && !e.data.cancelled && e.data.items?.[0]?.name !== 'पुराना उधार')
+          .reduce((n, e) => n + e.data[field], 0).toFixed(2));
+        const sold = sum('bill', 'total'), paid = sum('payment', 'amount');
+        const info = [sold ? `बिक्री ${formatRs(sold)}` : '', paid ? `जमा ${formatRs(paid)}` : ''].filter(Boolean).join(' • ');
+        return `<div class="day-head"><b>${label}</b><span>${info}</span></div>` + list.map(renderTxnRow).join('');
+      }).join('');
     }
 
     /* ================= SETTINGS & BACKUP ================= */
@@ -3494,6 +3517,7 @@ body{font-family:Roboto,system-ui,sans-serif}
           state = {
             ...getDefaultState(),
             ...parsed,
+            pin: parsed.pin || state.pin,
             settings: { ...getDefaultState().settings, ...(parsed.settings || {}) }
           };
           saveState();
@@ -3612,28 +3636,6 @@ generateReceiptCanvas = function (bill) {
   return c;
 };
 
-/* पुराना उधार */
-const baseDetail = openCustomerDetail;
-openCustomerDetail = function (id) {
-  baseDetail(id);
-  if (!state.customers.some((c) => c.id === id)) return;
-  el('cdSummary').insertAdjacentHTML('beforeend', `<details style="margin-bottom:10px"><summary style="font-weight:700;padding:8px 0">+ पुराना उधार जोड़ें (कागज़ खाते से)</summary>
-    <input type="number" id="oldAmt" inputmode="decimal" placeholder="बाकी रकम ₹">
-    <label>उधार किस तारीख का है</label><input type="date" id="oldDate">
-    <button class="btn btn-primary btn-block" onclick="addOldUdhar()">खाते में जोड़ें</button></details>`);
-};
-function addOldUdhar() {
-  const amt = money(Number(el('oldAmt').value)), day = el('oldDate').value;
-  const ts = new Date(day + 'T00:00:00').getTime();
-  if (!(amt > 0) || !day || ts > Date.now()) { alert('सही रकम और तारीख भरें (आगे की तारीख नहीं)'); return; }
-  if (!confirm(`₹${amt} पुराना उधार जोड़ें?`)) return;
-  state.bills.push({ id: uid('bill'), billNo: state.nextBillNo++, customerId: activeCustomerId,
-    items: [{ name: 'पुराना उधार', price: amt, qty: 1 }], total: amt, mode: 'Udhar', createdAt: ts });
-  state.bills.sort((a, b) => b.createdAt - a.createdAt);
-  state.totals.udhar = money(state.totals.udhar + amt);
-  saveState(); renderAll(); openCustomerDetail(activeCustomerId);
-}
-
 /* UPI QR */
 el('setShopPhone').parentElement.insertAdjacentHTML('afterend', '<div class="form-group"><label>UPI ID (QR के लिए)</label><input type="text" id="setUpi" placeholder="जैसे 9876543210@ybl" autocapitalize="off"></div>');
 el('billCustomerSelect').parentElement.insertAdjacentHTML('beforebegin', '<div id="upiBox" class="hidden" style="text-align:center;margin:10px 0"><div id="upiQr" style="display:inline-block;background:#fff;padding:12px"></div><p id="upiText"></p></div>');
@@ -3670,8 +3672,9 @@ renderDashboard = function () {
   baseDash();
   el('backupNote')?.remove();
   const since = state.backupAt || Math.min(...[...state.bills, ...state.customers].map((x) => x.createdAt || Date.now()));
-  if (Date.now() - since < 7 * 864e5) return;
-  el('tab-dashboard').insertAdjacentHTML('afterbegin', '<div id="backupNote" class="card" style="border:2px solid #E53935"><b>7 दिन से बैकअप नहीं लिया गया</b><button class="btn btn-primary btn-block" onclick="exportBackup()">अभी बैकअप लें</button></div>');
+  const fresh = [...state.bills, ...state.payments].some((x) => x.createdAt > (state.backupAt || 0));
+  if (!fresh || Date.now() - since < 864e5) return;
+  el('tab-dashboard').insertAdjacentHTML('afterbegin', '<div id="backupNote" class="card" style="border:2px solid #E53935"><b>नए हिसाब का बैकअप बाकी है</b><button class="btn btn-primary btn-block" onclick="shareBackup()">WhatsApp / Drive पर बैकअप भेजें</button></div>');
 };
 const baseExport = exportBackup;
 exportBackup = function () { state.backupAt = Date.now(); saveState(); baseExport(); renderDashboard(); };
@@ -3849,6 +3852,806 @@ addEventListener('scroll', () => { document.getElementById('fab').classList.togg
 { const m = [...document.styleSheets].flatMap((sh) => { try { return [...sh.cssRules]; } catch (e) { return []; } })
     .find((r) => r.selectorText?.includes('.i-wa::before') && r.style.getPropertyValue('--i'));
   if (m) document.documentElement.style.setProperty('--wa', m.style.getPropertyValue('--i')); }
+</script>
+<button id="installBtn" hidden style="position:fixed;left:16px;right:16px;top:calc(76px + env(safe-area-inset-top));z-index:50;padding:14px;border:0;border-radius:14px;background:#0A2EBD;color:#fff;font-weight:700;font-size:15px">ऐप इंस्टॉल करें</button>
+<script>
+/* Chrome जब इंस्टॉल की अनुमति दे, तब बटन दिखाओ */
+let installEvent = null;
+const installBtn = document.getElementById('installBtn');
+addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvent = e; installBtn.hidden = false; });
+installBtn.onclick = async () => { installBtn.hidden = true; await installEvent.prompt(); installEvent = null; };
+addEventListener('appinstalled', () => { installBtn.hidden = true; });
+</script>
+<script>
+/* WhatsApp पर रसीद की photo भेजें */
+shareReceiptWhatsApp = async function () {
+  const bill = activeReceiptBill;
+  if (!bill) return;
+  // तुरंत (बिना रुके) फ़ाइल बनाएँ, ताकि share की अनुमति बनी रहे
+  const raw = atob(generateReceiptCanvas(bill).toDataURL('image/png').split(',')[1]);
+  const file = new File([Uint8Array.from(raw, (c) => c.charCodeAt(0))], `receipt-${bill.billNo}.png`, { type: 'image/png' });
+  if (navigator.canShare?.({ files: [file] })) {
+    try { await navigator.share({ files: [file] }); return; }
+    catch (e) { if (e.name === 'AbortError') return; }
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(file);
+  a.download = file.name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  alert('इस browser से photo सीधे नहीं भेजी जा सकती। रसीद download हो गई है, उसे WhatsApp में attach करके भेजें।');
+};
+</script>
+<script>
+/* आज का हिसाब */
+const todayBase = renderDashboard;
+renderDashboard = function () {
+  todayBase();
+  const start = new Date().setHours(0, 0, 0, 0);
+  const sum = (list, key) => Number(list.reduce((a, x) => a + x[key], 0).toFixed(2));
+  const bills = state.bills.filter((b) => !b.cancelled && b.createdAt >= start && b.items[0]?.name !== 'पुराना उधार');
+  const pays = state.payments.filter((p) => p.createdAt >= start);
+  const sale = (m) => sum(bills.filter((b) => b.mode === m), 'total');
+  const got = (m) => sum(pays.filter((p) => p.mode === m), 'amount');
+  const row = (label, n, color = '') => `<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #EEF0F4"><span>${label}</span><b style="color:${color}">${formatRs(n)}</b></div>`;
+  document.getElementById('todayCard')?.remove();
+  document.querySelector('#tab-dashboard .quick-grid').closest('.card').insertAdjacentHTML('beforebegin',
+    `<div class="card" id="todayCard"><h3 style="margin:0 0 6px">आज का हिसाब</h3>
+    ${row('कैश बिक्री', sale('Cash'))}${row('ऑनलाइन बिक्री', sale('Online'))}${row('नया उधार', sale('Udhar'), '#E53935')}
+    ${row('पुराना उधार जमा (कैश)', got('Cash'))}${row('पुराना उधार जमा (ऑनलाइन)', got('Online'))}
+    ${row('<b>आज कुल कैश आया</b>', sale('Cash') + got('Cash'))}${row('<b>आज कुल ऑनलाइन आया</b>', sale('Online') + got('Online'))}</div>`);
+};
+
+/* ग्राहक का पूरा खाता */
+function statementCanvas(id) {
+  const c = state.customers.find((x) => x.id === id);
+  const entries = [
+    ...state.bills.filter((b) => !b.cancelled && b.customerId === id && b.mode === 'Udhar').map((b) => ({ at: b.createdAt, amt: b.total, lines: b.items.map((i) => `${i.name} (${i.qty} × ₹${i.price})`), title: `उधार बिल #${b.billNo}` })),
+    ...state.payments.filter((p) => p.customerId === id).map((p) => ({ at: p.createdAt, amt: -p.amount, lines: [], title: `जमा (${p.mode === 'Cash' ? 'कैश' : 'ऑनलाइन'})` })),
+  ].sort((a, b) => a.at - b.at);
+  const W = 600, H = 230 + entries.reduce((n, e) => n + 62 + e.lines.length * 24, 0);
+  const k = H > 8000 ? 1 : 2;
+  const cv = document.createElement('canvas');
+  cv.width = W * k; cv.height = H * k;
+  const g = cv.getContext('2d');
+  g.scale(k, k); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+  const put = (text, x, y, size = 18, color = '#111', align = 'left', max = 380) => {
+    g.font = `${size > 19 ? 'bold ' : ''}${size}px sans-serif`; g.fillStyle = color; g.textAlign = align; g.fillText(text, x, y, max);
+  };
+  put(state.settings.shopName || 'My Shop', W / 2, 42, 28, '#0A2EBD', 'center', 560);
+  put(`खाता: ${c.name} (${c.phone})`, W / 2, 74, 18, '#111', 'center', 560);
+  put(`तारीख: ${new Date().toLocaleDateString('hi-IN')}`, W / 2, 100, 15, '#555', 'center');
+  let y = 140, bal = 0;
+  for (const e of entries) {
+    g.fillStyle = '#ddd'; g.fillRect(20, y - 24, W - 40, 1);
+    bal = Number((bal + e.amt).toFixed(2));
+    const color = e.amt > 0 ? '#E53935' : '#0B8F45';
+    put(e.title, 20, y, 18, color);
+    put(`${e.amt > 0 ? '+' : '−'} ₹${Math.abs(e.amt)}`, W - 20, y, 20, color, 'right', 180);
+    y += 24;
+    put(new Date(e.at).toLocaleDateString('hi-IN'), 20, y, 14, '#555');
+    put(`बाकी ₹${bal}`, W - 20, y, 15, '#555', 'right');
+    for (const line of e.lines) { y += 24; put(line, 34, y, 15); }
+    y += 38;
+  }
+  g.fillStyle = '#111'; g.fillRect(20, y - 20, W - 40, 2);
+  put('कुल बाकी', 20, y + 20, 24);
+  put(`₹${bal}`, W - 20, y + 20, 26, '#E53935', 'right');
+  return cv;
+}
+async function sharePng(canvas, name) {
+  const raw = atob(canvas.toDataURL('image/png').split(',')[1]);
+  const file = new File([Uint8Array.from(raw, (ch) => ch.charCodeAt(0))], name + '.png', { type: 'image/png' });
+  if (navigator.canShare?.({ files: [file] })) {
+    try { await navigator.share({ files: [file] }); return; }
+    catch (e) { if (e.name === 'AbortError') return; }
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(file); a.download = file.name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  showToast('फोटो डाउनलोड हो गई है, WhatsApp में अटैच करके भेजें');
+}
+function statementPdf(id) {
+  const canvas = statementCanvas(id), oldCanvas = generateReceiptCanvas, oldBill = activeReceiptBill;
+  generateReceiptCanvas = () => canvas;
+  activeReceiptBill = { billNo: 'khata' };
+  try { downloadReceiptPDF(); } finally { generateReceiptCanvas = oldCanvas; activeReceiptBill = oldBill; }
+}
+const statementBase = openCustomerDetail;
+openCustomerDetail = function (id) {
+  statementBase(id);
+  if (!state.customers.some((c) => c.id === id)) return;
+  document.getElementById('cdSummary').insertAdjacentHTML('beforeend', `<div style="display:flex;gap:8px;margin:8px 0">
+    <button class="btn btn-primary" style="flex:1" onclick="sharePng(statementCanvas('${id}'), 'khata')">खाता फोटो भेजें</button>
+    <button class="btn btn-outline" style="flex:1" onclick="statementPdf('${id}')">खाता PDF</button></div>`);
+};
+</script>
+<style>
+.day-head{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:12px 0 2px;padding:8px 12px;border-radius:10px;background:#EEF4FF;color:#0A2EBD;font-size:13px}
+.day-head span{color:#475569;text-align:right}
+</style>
+<style>
+/* डार्क मोड */
+html[data-theme=dark]{color-scheme:dark;--bg:#0B1020;--card:#151C30;--text:#EEF2FF;--text-soft:#CBD5E1;--muted:#94A3B8;--border:#2A3450;--primary-light:#1D2845;--cash-bg:#10291D;--udhar-bg:#32191C;--online-bg:#152447;--accent-soft:#3A2E10}
+html[data-theme=dark] body,html[data-theme=dark] .topbar{background:#0B1020!important;color:#EEF2FF}
+html[data-theme=dark] .card,html[data-theme=dark] .modal,html[data-theme=dark] .bottom-nav,html[data-theme=dark] .quick-btn,html[data-theme=dark] #splash,html[data-theme=dark] #pinScreen{background:#151C30!important;color:#EEF2FF!important;border-color:#2A3450!important}
+html[data-theme=dark] .quick-btn{background:none!important}
+html[data-theme=dark] #pinScreen,html[data-theme=dark] #splash{background:#0B1020!important}
+html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] .pay-mode,html[data-theme=dark] .lang-btn,html[data-theme=dark] .btn-outline,html[data-theme=dark] #cdSummary>div,html[data-theme=dark] #tab-dashboard .list-item,html[data-theme=dark] #pinScreen .pin-key,html[data-theme=dark] #pinScreen .pin-dots,html[data-theme=dark] .close-btn{background-color:#1D2640!important;color:#EEF2FF!important;border-color:#2A3450!important}
+html[data-theme=dark] #cdSummary div{background-color:#1D2640!important;color:#EEF2FF}
+html[data-theme=dark] .lang-btn.active,html[data-theme=dark] .pay-mode[class*="active-"]{background-color:#1565FF!important;color:#fff!important}
+html[data-theme=dark] #cdSummary .btn-primary{background-color:#1565FF!important}
+html[data-theme=dark] #customersList .list-item,html[data-theme=dark] #allHistoryList .list-item,html[data-theme=dark] #tab-reminder .list-item{border-color:#2A3450!important}
+html[data-theme=dark] .topbar .icon-btn{background:#1D2640!important;color:#EEF2FF!important}
+html[data-theme=dark] #headerShopName::after,html[data-theme=dark] #splash b,html[data-theme=dark] #pinShopName{background-image:var(--mark-light)!important}
+html[data-theme=dark] .nav-btn{color:#EEF2FF!important}
+html[data-theme=dark] .nav-btn.active,html[data-theme=dark] .day-head{background:#243256!important;color:#EEF2FF!important}
+html[data-theme=dark] .day-head span,html[data-theme=dark] #pinScreen #pinSubtitle{color:#CBD5E1!important}
+html[data-theme=dark] #pinScreen .pin-key.muted{background:none!important}
+html[data-theme=dark] #pinScreen .pin-dot{border-color:#8FB0FF!important}
+html[data-theme=dark] #pinScreen .pin-dot.filled{background:#8FB0FF!important}
+html[data-theme=dark] #backupNote{background:#3A2E10!important}
+html[data-theme=dark] .list-name,html[data-theme=dark] h2,html[data-theme=dark] h3,html[data-theme=dark] label{color:#EEF2FF}
+html[data-theme=dark] .list-item.overdue .list-name{color:#FF7A75}
+html[data-theme=dark] #receiptPrintArea h2,html[data-theme=dark] #receiptPrintArea h3{color:revert}
+#themePick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+#themePick button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px;border-radius:14px;border:2px solid var(--border);background:var(--card);color:var(--text);font:600 13px Roboto,system-ui,sans-serif}
+#themePick button[aria-pressed="true"]{border-color:#1565FF;background:#1565FF;color:#fff}
+</style>
+<script>
+/* Light (सूर्य) / Dark (चाँद) / System */
+const systemDark = matchMedia('(prefers-color-scheme: dark)');
+const svg = (p) => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const THEMES = {
+  light: ['सफ़ेद', svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M19 5l-1.500 1.500M6.500 17.500L5 19"/>')],
+  dark: ['काला', svg('<path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/>')],
+  system: ['फ़ोन जैसा', svg('<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/>')],
+};
+function applyTheme() {
+  const mode = state.settings.theme || 'light';
+  const dark = mode === 'dark' || (mode === 'system' && systemDark.matches);
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#0B1020' : '#0A2EBD';
+  for (const key in THEMES) document.getElementById('theme-' + key).setAttribute('aria-pressed', key === mode);
+}
+function setTheme(mode) {
+  state.settings.theme = mode;
+  saveState();
+  applyTheme();
+}
+document.querySelector('#settingsModal .modal-header').insertAdjacentHTML('afterend', '<div id="themePick">' +
+  Object.entries(THEMES).map(([key, [name, icon]]) => `<button type="button" id="theme-${key}" onclick="setTheme('${key}')">${icon}<span>${name}</span></button>`).join('') + '</div>');
+systemDark.addEventListener('change', applyTheme);
+applyTheme();
+</script>
+<style>
+html[data-theme=dark] .list-item,html[data-theme=dark] .btn:not(.btn-primary):not(.btn-success):not(.btn-wa):not(.btn-danger),html[data-theme=dark] .qty-btn{background:#1D2640!important;color:#EEF2FF!important;border-color:#2A3450!important}
+html[data-theme=dark] #customersList .list-item,html[data-theme=dark] #allHistoryList .list-item,html[data-theme=dark] #tab-reminder .list-item{background:none!important}
+html[data-theme=dark] #cdSummary *[style*="color:#64748b"],html[data-theme=dark] #cdSummary .list-sub,html[data-theme=dark] .modal .list-sub{color:#CBD5E1!important}
+html[data-theme=dark] #cdSummary>div:first-child *:not([style*="color"]){color:#EEF2FF}
+html[data-theme=dark] #todayCard div{border-color:#2A3450!important}
+</style>
+<style>
+html[data-theme=dark] .list-item [style*="--primary"],html[data-theme=dark] .list-item [style*="#0A2EBD"],html[data-theme=dark] .list-item [style*="--online"],html[data-theme=dark] #cdSummary [style*="--online"]{color:#8FB0FF!important}
+html[data-theme=dark] #cdSummary .list-item [style],html[data-theme=dark] #cdSummary>div:first-child span:not([style]),html[data-theme=dark] #cdSummary>div:first-child div:not([style]){color:#CBD5E1}
+html[data-theme=dark] #cdSummary .phone,html[data-theme=dark] #cdSummary>div:first-child>div>div>div:first-child{color:#EEF2FF!important}
+</style>
+<script>
+/* आधा अभी, आधा उधार */
+const num = (n) => Number(n.toFixed(2));
+const walletKey = (mode) => (mode === 'Cash' ? 'cash' : 'online');
+document.getElementById('billCustomerSelect').parentElement.insertAdjacentHTML('afterend', `<div id="splitBox" class="hidden">
+  <label>अभी कितना दिया? (बाकी उधार रहेगा)</label>
+  <div style="display:flex;gap:8px"><input type="number" inputmode="decimal" id="splitAmt" placeholder="₹ (खाली = पूरा उधार)" style="flex:2;min-width:0">
+  <select id="splitMode" aria-label="भुगतान का तरीका" style="flex:1;min-width:0"><option value="Cash">कैश</option><option value="Online">ऑनलाइन</option></select></div></div>`);
+const splitPayMode = selectPayMode;
+selectPayMode = function (m) {
+  splitPayMode(m);
+  document.getElementById('splitBox').classList.toggle('hidden', m !== 'Udhar');
+  if (m !== 'Udhar') document.getElementById('splitAmt').value = '';
+};
+const splitCreate = createBill;
+createBill = function () {
+  const paid = selectedPayMode === 'Udhar' ? num(Number(document.getElementById('splitAmt').value)) : 0;
+  const total = num(cart.reduce((a, i) => a + i.price * i.qty, 0));
+  if (paid < 0 || (paid > 0 && paid >= total)) { alert('अभी दी गई रकम बिल से कम होनी चाहिए। पूरा पैसा मिला है तो कैश या ऑनलाइन चुनें।'); return; }
+  const mode = document.getElementById('splitMode').value;
+  const before = new Set(state.bills.map((b) => b.id));
+  window.splitPaid = paid;
+  try { splitCreate(); } finally { window.splitPaid = 0; }
+  const bill = state.bills.find((b) => !before.has(b.id));
+  if (!bill || !paid) return;
+  bill.paidNow = paid;
+  bill.paidMode = mode;
+  state.totals.udhar = num(state.totals.udhar - paid);
+  state.totals[walletKey(mode)] = num(state.totals[walletKey(mode)] + paid);
+  state.payments.unshift({ id: uid('pay'), customerId: bill.customerId, amount: paid, mode, note: `बिल #${bill.billNo} के समय`, billId: bill.id, atSale: true, createdAt: bill.createdAt });
+  saveState();
+  renderAll();
+  showReceipt(bill);
+};
+const splitCancel = cancelBill;
+cancelBill = function (id, btn) {
+  const bill = state.bills.find((b) => b.id === id);
+  if (!bill?.paidNow || bill.cancelled) return splitCancel(id, btn);
+  if (getCustomerStats(bill.customerId).balance < bill.total - bill.paidNow - 0.001) { btn.textContent = 'पैसे जमा हो चुके हैं, रद्द नहीं होगा'; return; }
+  if (!btn.dataset.sure) { btn.dataset.sure = '1'; btn.textContent = `₹${bill.paidNow} ग्राहक को लौटाएँ। रद्द करने के लिए फिर दबाएँ`; return; }
+  state.payments = state.payments.filter((p) => p.billId !== id);
+  state.totals[walletKey(bill.paidMode)] = num(state.totals[walletKey(bill.paidMode)] - bill.paidNow);
+  state.totals.udhar = num(state.totals.udhar + bill.paidNow);
+  splitCancel(id, btn);
+};
+const splitText = (b) => `अभी दिया (${b.paidMode === 'Cash' ? 'कैश' : 'ऑनलाइन'}): ₹${b.paidNow}   |   उधार: ₹${num(b.total - b.paidNow)}`;
+const splitReceipt = showReceipt;
+showReceipt = function (bill) {
+  splitReceipt(bill);
+  document.getElementById('splitLine')?.remove();
+  if (bill.paidNow) document.getElementById('receiptPrintArea').insertAdjacentHTML('beforeend', `<div id="splitLine" style="padding:10px;text-align:center;font-weight:700;color:#0f172a;background:#fff">${splitText(bill)}</div>`);
+};
+const splitCanvas = generateReceiptCanvas;
+generateReceiptCanvas = function (bill) {
+  const c = splitCanvas(bill);
+  if (!bill.paidNow) return c;
+  const out = document.createElement('canvas'), h = Math.round(c.width * 0.1);
+  out.width = c.width; out.height = c.height + h;
+  const g = out.getContext('2d');
+  g.fillStyle = '#fff'; g.fillRect(0, 0, out.width, out.height);
+  g.drawImage(c, 0, 0);
+  g.fillStyle = '#0f172a'; g.textAlign = 'center'; g.font = `bold ${Math.round(c.width / 28)}px sans-serif`;
+  g.fillText(splitText(bill), out.width / 2, c.height + h * 0.6, out.width - 20);
+  return out;
+};
+
+/* आज के हिसाब में अभी मिला पैसा बिक्री में गिनें */
+const splitDash = renderDashboard;
+renderDashboard = function () {
+  splitDash();
+  const start = new Date().setHours(0, 0, 0, 0);
+  const now = state.payments.filter((p) => p.atSale && p.createdAt >= start);
+  if (!now.length) return;
+  const got = (m) => now.filter((p) => p.mode === m).reduce((a, p) => a + p.amount, 0);
+  const rows = document.querySelectorAll('#todayCard > div');
+  const shift = (i, by) => { const v = rows[i].querySelector('b:last-child'); v.textContent = formatRs(num(Number(v.textContent.replace(/[^\d.]/g, '')) + by)); };
+  shift(0, got('Cash')); shift(1, got('Online')); shift(2, -got('Cash') - got('Online')); shift(3, -got('Cash')); shift(4, -got('Online'));
+};
+
+/* बैकअप WhatsApp या Drive पर भेजें */
+async function shareBackup() {
+  const { pin, ...data } = state;
+  data.backupAt = Date.now();
+  // Android .json फ़ाइल share नहीं करता, इसलिए .txt
+  const file = new File([JSON.stringify(data)], `myshop-backup-${new Date().toLocaleDateString('en-CA')}.txt`, { type: 'text/plain' });
+  const done = () => { state.backupAt = data.backupAt; saveState(); renderDashboard(); };
+  if (navigator.canShare?.({ files: [file] })) {
+    try { await navigator.share({ files: [file] }); done(); return; }
+    catch (e) { if (e.name === 'AbortError') return; }
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(file); a.download = file.name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  done();
+  alert('फ़ाइल डाउनलोड हो गई है। इसे अपने WhatsApp या Drive पर भेजें।');
+}
+document.querySelector('[onchange="importBackup(event)"]').closest('.modal').querySelector('[onclick="exportBackup()"]')
+  .insertAdjacentHTML('beforebegin', '<button type="button" class="btn btn-primary btn-block" style="margin-bottom:8px" onclick="shareBackup()">बैकअप WhatsApp / Drive पर भेजें</button>');
+renderDashboard();
+</script>
+<style>
+.has-photo::before{content:""!important;background:var(--photo) center/cover!important}
+.pick-row{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--border)}
+.pick-row input{width:22px!important;min-height:22px!important;flex:none}
+</style>
+<script>
+const byId = (id) => document.getElementById(id);
+const custById = (id) => state.customers.find((c) => c.id === id);
+
+/* ---- 1. बाकी रकम वाला UPI QR ---- */
+function qrCanvas(amount) {
+  const upi = state.settings.upi;
+  if (!upi || !window.QRCode || !(amount > 0)) return null;
+  const div = document.createElement('div');
+  new QRCode(div, { text: `upi://pay?pa=${upi}&pn=${encodeURIComponent(state.settings.shopName || 'My Shop')}&am=${amount.toFixed(2)}&cu=INR`, width: 320, height: 320 });
+  return div.querySelector('canvas');
+}
+function withQr(base, custId, title) {
+  const c = custById(custId), due = c ? getCustomerStats(c.id).balance : 0, qr = c && qrCanvas(due);
+  if (!qr) return base;
+  const W = base ? base.width : 600, top = base ? base.height : 0;
+  const out = document.createElement('canvas');
+  out.width = W; out.height = top + (base ? 520 : 640);
+  const g = out.getContext('2d');
+  g.fillStyle = '#fff'; g.fillRect(0, 0, W, out.height);
+  if (base) g.drawImage(base, 0, 0);
+  g.textAlign = 'center';
+  const put = (t, y, size, color = '#111') => { g.fillStyle = color; g.font = `bold ${size}px sans-serif`; g.fillText(t, W / 2, y, W - 30); };
+  let y = top + 50;
+  if (title) { put(state.settings.shopName || 'My Shop', y, 36, '#0A2EBD'); put(c.name + (c.tag ? ` (${c.tag})` : ''), y + 46, 26); y += 96; }
+  put(`कुल बाकी: ₹${due}`, y, 34, '#E53935');
+  g.drawImage(qr, (W - 340) / 2, y + 25, 340, 340);
+  put('QR स्कैन करके पैसे दें', y + 410, 24);
+  put(state.settings.upi, y + 445, 20, '#555');
+  return out;
+}
+function sendDueQr(id) {
+  if (!state.settings.upi) { alert('पहले सेटिंग में अपनी UPI ID भरें।'); return; }
+  if (!window.QRCode) { alert('QR लोड नहीं हुआ। एक बार इंटरनेट चालू करके ऐप खोलें।'); return; }
+  sharePng(withQr(null, id, true), 'udhar-qr');
+}
+const qrBaseCanvas = generateReceiptCanvas;
+generateReceiptCanvas = function (bill) {
+  const c = qrBaseCanvas(bill);
+  return bill.mode === 'Udhar' && !bill.cancelled ? withQr(c, bill.customerId) : c;
+};
+const qrBaseShow = showReceipt;
+showReceipt = function (bill) {
+  qrBaseShow(bill);
+  byId('dueQr')?.remove();
+  if (bill.mode !== 'Udhar' || bill.cancelled) return;
+  const due = getCustomerStats(bill.customerId).balance, qr = qrCanvas(due);
+  if (qr) byId('receiptPrintArea').insertAdjacentHTML('beforeend', `<div id="dueQr" style="background:#fff;color:#111;text-align:center;padding:12px;font-weight:700">कुल बाकी ₹${due}<br><img src="${qr.toDataURL()}" width="180" height="180" alt="UPI QR"><br>QR स्कैन करके पैसे दें</div>`);
+};
+
+/* ---- 2. पहचान और फ़ोटो ---- */
+const smallPhoto = (file) => new Promise((done) => {
+  if (!file) return done('');
+  const img = new Image(), url = URL.createObjectURL(file);
+  img.onload = () => {
+    const cv = document.createElement('canvas'); cv.width = cv.height = 96;
+    const side = Math.min(img.width, img.height);
+    cv.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 96, 96);
+    URL.revokeObjectURL(url); done(cv.toDataURL('image/jpeg', 0.8));
+  };
+  img.onerror = () => done('');
+  img.src = url;
+});
+byId('newCustPhone').parentElement.insertAdjacentHTML('afterend', '<div class="form-group"><label>पहचान</label><input type="text" id="newCustTag" maxlength="30" placeholder="जैसे पुल के पास वाले"></div><div class="form-group"><label>फ़ोटो (ज़रूरी नहीं)</label><input type="file" id="newCustPhoto" accept="image/*"></div>');
+const idSave = saveCustomer;
+saveCustomer = async function () {
+  const tag = byId('newCustTag').value.trim(), photo = await smallPhoto(byId('newCustPhoto').files[0]);
+  const before = state.customers.length;
+  idSave();
+  if (state.customers.length === before) return;
+  Object.assign(state.customers[0], { tag, photo });
+  byId('newCustTag').value = byId('newCustPhoto').value = '';
+  saveState(); renderCustomers(); populateCustomerSelect();
+  if (!byId('customerDetailModal').classList.contains('hidden')) openCustomerDetail(state.customers[0].id);
+};
+async function saveIdentity(id) {
+  const c = custById(id), photo = await smallPhoto(byId('editPhoto').files[0]);
+  c.tag = byId('editTag').value.trim();
+  if (photo) c.photo = photo;
+  saveState(); renderAll(); populateCustomerSelect(); openCustomerDetail(id);
+}
+const idList = renderCustomers;
+renderCustomers = function () {
+  idList();
+  document.querySelectorAll('#customersList .list-item').forEach((row) => {
+    const c = custById(row.outerHTML.match(/openCustomerDetail\('([^']+)'\)/)?.[1]);
+    if (!c) return;
+    if (c.tag) row.querySelector('.list-name').append(` (${c.tag})`);
+    if (c.photo) { row.firstElementChild.classList.add('has-photo'); row.firstElementChild.style.setProperty('--photo', `url("${c.photo}")`); }
+  });
+};
+const idSelect = populateCustomerSelect;
+populateCustomerSelect = function () {
+  idSelect();
+  for (const o of byId('billCustomerSelect').options) { const c = custById(o.value); if (c?.tag) o.textContent += ` - ${c.tag}`; }
+};
+
+/* ---- 3. गलत जमा रकम रद्द ---- */
+function cancelPayment(payId, btn) {
+  const p = state.payments.find((x) => x.id === payId);
+  if (!p) return;
+  const pin = byId('payPin');
+  if (!pin) {
+    btn.parentElement.insertAdjacentHTML('afterend', '<input type="password" id="payPin" inputmode="numeric" maxlength="4" placeholder="PIN डालकर फिर रद्द करें दबाएँ">');
+    byId('payPin').focus(); btn.dataset.id = payId; return;
+  }
+  if (btn.dataset.id !== payId) { pin.remove(); return cancelPayment(payId, btn); }
+  if (state.pin && pin.value !== state.pin) { pin.value = ''; pin.placeholder = 'गलत PIN'; return; }
+  const key = p.mode === 'Cash' ? 'cash' : 'online';
+  state.totals[key] = Number((state.totals[key] - p.amount).toFixed(2));
+  state.totals.udhar = Number((state.totals.udhar + p.amount).toFixed(2));
+  state.payments = state.payments.filter((x) => x.id !== payId);
+  (state.cancelledPayments ||= []).push({ ...p, cancelledAt: Date.now() });
+  saveState(); renderAll(); openCustomerDetail(p.customerId);
+}
+const extraDetail = openCustomerDetail;
+openCustomerDetail = function (id) {
+  extraDetail(id);
+  const c = custById(id);
+  if (!c) return;
+  const day = (t) => new Date(t).toLocaleDateString('hi-IN');
+  const row = (p, end) => `<div class="pick-row"><span style="flex:1">${day(p.createdAt)} • ₹${p.amount} (${p.mode === 'Cash' ? 'कैश' : 'ऑनलाइन'})</span>${end}</div>`;
+  const live = state.payments.filter((p) => p.customerId === id).map((p) => row(p, p.atSale ? '<small>बिल के साथ</small>' : `<button class="btn btn-sm btn-outline" style="color:#E53935" onclick="cancelPayment('${p.id}', this)">रद्द करें</button>`));
+  const gone = (state.cancelledPayments || []).filter((p) => p.customerId === id).map((p) => row(p, '<b style="color:#E53935">रद्द</b>'));
+  byId('cdSummary').insertAdjacentHTML('beforeend', `<div style="margin:8px 0">${c.tag ? `<b>पहचान: ${escapeHtml(c.tag)}</b>` : ''}
+    ${getCustomerStats(id).balance > 0 ? `<button class="btn btn-primary btn-block" onclick="sendDueQr('${id}')">बाकी रकम का QR भेजें</button>` : ''}
+    <details><summary style="padding:8px 0;font-weight:700">पहचान / फ़ोटो बदलें</summary><input type="text" id="editTag" maxlength="30" value="${escapeHtml(c.tag || '')}" placeholder="पहचान"><input type="file" id="editPhoto" accept="image/*"><button class="btn btn-primary btn-block" onclick="saveIdentity('${id}')">सेव करें</button></details>
+    ${live.length + gone.length ? `<details><summary style="padding:8px 0;font-weight:700">जमा रकम (गलत हो तो रद्द करें)</summary>${live.join('')}${gone.join('')}</details>` : ''}</div>`);
+};
+
+/* ---- 4. सामान के दाम बदलना ---- */
+let editProd = null;
+const priceList = renderProductsList;
+renderProductsList = function () {
+  priceList();
+  byId('productsList').querySelectorAll('.list-item').forEach((row, i) => {
+    row.querySelector('.list-right').insertAdjacentHTML('afterbegin', `<button class="btn btn-sm btn-outline" onclick="editProduct('${state.products[i].id}')">दाम बदलें</button>`);
+  });
+};
+function editProduct(id) {
+  const p = state.products.find((x) => x.id === id);
+  editProd = id;
+  byId('prodBarcode').value = p.barcode; byId('prodName').value = p.name; byId('prodPrice').value = p.price;
+  byId('prodPrice').focus(); byId('prodPrice').select();
+}
+const priceSave = saveProduct;
+saveProduct = function () {
+  const p = state.products.find((x) => x.id === editProd);
+  const name = byId('prodName').value.trim(), price = Number(byId('prodPrice').value);
+  if (!p || !name || !(price > 0)) return priceSave();
+  Object.assign(p, { name, price, barcode: byId('prodBarcode').value.trim() });
+  editProd = null;
+  byId('prodBarcode').value = byId('prodName').value = byId('prodPrice').value = '';
+  saveState(); renderProductSuggestions(); renderProductsList(); showToast('दाम बदल गया');
+};
+const priceOpen = openProductsModal;
+openProductsModal = function (code) { editProd = null; priceOpen(code); };
+
+renderAll();
+</script>
+<script>
+const hashCode = async (t) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('myshop' + t)))].map((b) => b.toString(16).padStart(2, '0')).join('');
+
+/* ---- ग्राहक हटाना / दो खाते मिलाना ---- */
+function removeCustomer(id, merge) {
+  const c = state.customers.find((x) => x.id === id);
+  const msg = document.getElementById('rmMsg'), pin = document.getElementById('rmPin');
+  if (!c) return;
+  if (pin.value !== state.pin) { msg.textContent = 'सही PIN डालें।'; pin.value = ''; return; }
+  const targetId = document.getElementById('rmTarget').value;
+  const target = state.customers.find((x) => x.id === targetId);
+  if (merge) {
+    if (!target) { msg.textContent = 'चुनें कि किस खाते में मिलाना है।'; return; }
+    if (!confirm(`"${c.name}" का सारा हिसाब "${target.name} (${target.phone})" में मिला दें? यह वापस नहीं होगा।`)) return;
+    for (const list of [state.bills, state.payments, state.cancelledPayments || []]) list.forEach((x) => { if (x.customerId === id) x.customerId = targetId; });
+    target.tag ||= c.tag; target.photo ||= c.photo; target.phone ||= c.phone;
+  } else {
+    if (getCustomerStats(id).balance > 0) { msg.textContent = 'इस पर उधार बाकी है। पहले पैसा जमा करें या दूसरे खाते में मिलाएँ।'; return; }
+    if (!confirm(`"${c.name}" को हटा दें?`)) return;
+    (state.deletedCustomers ||= []).push(c);
+  }
+  state.customers = state.customers.filter((x) => x.id !== id);
+  saveState(); closeModal('customerDetailModal'); renderAll(); populateCustomerSelect();
+  showToast(merge ? 'दोनों खाते मिल गए' : 'ग्राहक हट गया');
+}
+const rmDetail = openCustomerDetail;
+openCustomerDetail = function (id) {
+  rmDetail(id);
+  if (!state.customers.some((c) => c.id === id)) return;
+  const others = state.customers.filter((c) => c.id !== id).map((c) => `<option value="${c.id}">${escapeHtml(c.name)} - ${escapeHtml(c.phone || '')}</option>`).join('');
+  document.getElementById('cdSummary').insertAdjacentHTML('beforeend', `<details><summary style="padding:8px 0;font-weight:700;color:#E53935">ग्राहक हटाएँ / दो खाते मिलाएँ</summary>
+    <input type="password" id="rmPin" inputmode="numeric" maxlength="4" placeholder="अपना PIN डालें">
+    <button class="btn btn-outline btn-block" style="color:#E53935" onclick="removeCustomer('${id}', false, this)">ग्राहक हटाएँ</button>
+    <label>दो बार बन गया? इसका हिसाब इस खाते में मिलाएँ</label><select id="rmTarget"><option value="">खाता चुनें</option>${others}</select>
+    <button class="btn btn-primary btn-block" onclick="removeCustomer('${id}', true, this)">खाते मिलाएँ</button><p id="rmMsg" style="color:#E53935"></p></details>`);
+};
+
+/* ---- PIN रिकवरी कोड ---- */
+async function makeRecoveryCode() {
+  if (document.getElementById('recPin').value !== state.pin) { showToast('सही PIN डालें'); return; }
+  const code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1e8).padStart(8, '0');
+  state.recovery = await hashCode(code);
+  saveState();
+  document.getElementById('recPin').value = '';
+  document.getElementById('recShow').innerHTML = `आपका रिकवरी कोड: <b style="font-size:26px;letter-spacing:3px">${code}</b><br>इसे अभी कागज़ पर लिखकर सुरक्षित रखें। यह दोबारा नहीं दिखेगा।`;
+  renderDashboard();
+}
+document.querySelector('[onclick="changePin()"]').insertAdjacentHTML('afterend', `<div id="recBox" style="margin:14px 0"><b>PIN भूल जाने के लिए रिकवरी कोड</b>
+  <input type="password" id="recPin" inputmode="numeric" maxlength="4" placeholder="अपना PIN डालें">
+  <button type="button" class="btn btn-outline btn-block" onclick="makeRecoveryCode()">नया रिकवरी कोड बनाएँ</button><p id="recShow"></p></div>`);
+const recSettings = openSettingsModal;
+openSettingsModal = function () { recSettings(); document.getElementById('recShow').textContent = state.recovery ? 'कोड बना हुआ है। खो गया हो तो नया बनाएँ।' : 'अभी कोई कोड नहीं है।'; };
+
+document.getElementById('pinScreen').insertAdjacentHTML('beforeend', `<div id="pinHelp" style="width:100%;max-width:300px;margin:8px auto;text-align:center">
+  <button type="button" class="btn btn-outline btn-block" id="forgotBtn">PIN भूल गए?</button>
+  <div id="forgotBox" hidden><input type="tel" id="recCode" maxlength="8" placeholder="8 अंकों का रिकवरी कोड"><input type="password" id="recNew" inputmode="numeric" maxlength="4" placeholder="नया 4 अंकों का PIN"><button type="button" class="btn btn-primary btn-block" id="recGo">नया PIN लगाएँ</button></div>
+  <label class="btn btn-outline btn-block" id="restoreBtn">पुराना बैकअप वापस लाएँ<input type="file" accept=".json,.txt" id="restoreFile" hidden></label>
+  <p id="helpMsg" style="color:#E53935"></p></div>`);
+const help = (id) => document.getElementById(id);
+function pinHelpState() {
+  help('forgotBtn').style.display = state.pin ? '' : 'none';
+  help('restoreBtn').style.display = state.pin ? 'none' : '';
+  help('forgotBox').hidden = true;
+  help('helpMsg').textContent = '';
+}
+let tries = 0, waitUntil = 0;
+help('forgotBtn').onclick = () => {
+  if (!state.recovery) { help('helpMsg').textContent = 'रिकवरी कोड पहले से नहीं बनाया गया था, इसलिए PIN यहाँ से नहीं बदल सकता। ऐप का डेटा साफ़ न करें।'; return; }
+  help('forgotBox').hidden = false;
+};
+help('recGo').onclick = async () => {
+  if (Date.now() < waitUntil) { help('helpMsg').textContent = 'एक मिनट बाद कोशिश करें।'; return; }
+  const pin = help('recNew').value;
+  if (!/^\d{4}$/.test(pin)) { help('helpMsg').textContent = 'नया PIN 4 अंकों का रखें।'; return; }
+  if (await hashCode(help('recCode').value.trim()) !== state.recovery) {
+    if (++tries >= 5) { waitUntil = Date.now() + 60000; tries = 0; }
+    help('helpMsg').textContent = 'रिकवरी कोड गलत है।'; return;
+  }
+  state.pin = pin; saveState();
+  help('recCode').value = help('recNew').value = '';
+  initPinScreen();
+  showToast('नया PIN लग गया, अब इसी से खोलें');
+};
+help('restoreFile').onchange = async (e) => {
+  try {
+    const data = JSON.parse(await e.target.files[0].text());
+    if (!data.totals || !Array.isArray(data.bills) || !Array.isArray(data.customers)) throw new Error('bad');
+    state = { ...getDefaultState(), ...data, settings: { ...getDefaultState().settings, ...data.settings } };
+    saveState(); renderAll(); initPinScreen();
+    help('helpMsg').textContent = state.pin ? 'बैकअप आ गया। पुराना PIN डालें।' : 'बैकअप आ गया। अब नया PIN बनाएँ।';
+  } catch (err) { help('helpMsg').textContent = 'यह सही बैकअप फ़ाइल नहीं है।'; }
+  e.target.value = '';
+};
+const helpInit = initPinScreen;
+initPinScreen = function () { helpInit(); pinHelpState(); };
+pinHelpState();
+
+/* रिकवरी कोड न हो तो होम पर याद दिलाएँ */
+const recDash = renderDashboard;
+renderDashboard = function () {
+  recDash();
+  document.getElementById('recNote')?.remove();
+  if (state.pin && !state.recovery) document.getElementById('tab-dashboard').insertAdjacentHTML('afterbegin', '<div id="recNote" class="card"><b>PIN भूलने से बचाव करें</b><button class="btn btn-primary btn-block" onclick="openSettingsModal()">सेटिंग में रिकवरी कोड बनाएँ</button></div>');
+};
+/* ब्राउज़र खुद डेटा न मिटाए */
+navigator.storage?.persist?.();
+renderDashboard();
+</script>
+<style>
+.lang-btn,[data-i18n="langLabel"]{display:none!important}
+</style>
+<script>
+/* पूरा ऐप हिंदी में */
+const hiApply = applyLanguage;
+applyLanguage = function () {
+  state.settings.lang = 'hi';
+  hiApply();
+  document.documentElement.lang = 'hi';
+  document.querySelector('#billCustomerSelect option[value=""]')?.replaceChildren('-- ग्राहक चुनें --');
+};
+const hiSelect = populateCustomerSelect;
+populateCustomerSelect = function () { hiSelect(); const o = document.querySelector('#billCustomerSelect option[value=""]'); if (o) o.textContent = '-- ग्राहक चुनें --'; };
+applyLanguage(); populateCustomerSelect(); renderAll(); initPinScreen();
+
+/* हटाना / मिलाना: popup के बिना, दो बार दबाकर */
+removeCustomer = function (id, merge, btn) {
+  const c = state.customers.find((x) => x.id === id);
+  const msg = document.getElementById('rmMsg'), pin = document.getElementById('rmPin');
+  if (!c) return;
+  if (state.pin && pin.value.trim() !== String(state.pin)) { msg.textContent = 'सही PIN डालें।'; pin.value = ''; return; }
+  const targetId = document.getElementById('rmTarget').value;
+  const target = state.customers.find((x) => x.id === targetId);
+  if (merge && !target) { msg.textContent = 'पहले सूची से वह खाता चुनें जिसमें मिलाना है।'; return; }
+  if (!merge && getCustomerStats(id).balance > 0) { msg.textContent = 'इस पर उधार बाकी है। पहले पैसा जमा करें या दूसरे खाते में मिलाएँ।'; return; }
+  if (btn.dataset.sure !== targetId + merge) {
+    btn.dataset.sure = targetId + merge;
+    btn.textContent = merge ? `पक्का "${target.name}" में मिलाएँ? फिर दबाएँ` : 'पक्का हटाएँ? फिर दबाएँ';
+    msg.textContent = 'यह वापस नहीं होगा।';
+    return;
+  }
+  if (merge) {
+    for (const list of [state.bills, state.payments, state.cancelledPayments || []]) list.forEach((x) => { if (x.customerId === id) x.customerId = targetId; });
+    target.tag ||= c.tag; target.photo ||= c.photo; target.phone ||= c.phone;
+  } else (state.deletedCustomers ||= []).push(c);
+  state.customers = state.customers.filter((x) => x.id !== id);
+  saveState(); closeModal('customerDetailModal'); renderAll(); populateCustomerSelect();
+  showToast(merge ? 'दोनों खाते मिल गए' : 'ग्राहक हट गया');
+};
+</script>
+<style>
+#onboard{position:fixed;inset:0;z-index:9000;overflow-y:auto;background:var(--card,#fff);color:var(--text,#0f172a);padding:20px 16px calc(24px + env(safe-area-inset-bottom))}
+#onboard>div{max-width:420px;margin:auto}
+#onboard label{display:block;font-weight:700;font-size:14px;margin:12px 0 4px}
+#onboard input{width:100%;box-sizing:border-box;font:inherit;padding:12px}
+html[data-theme=dark] #onboard{background:#0B1020}
+</style>
+<div id="onboard" style="display:none"><div>
+  <h2 style="margin:0 0 4px">अपनी दुकान की जानकारी भरें</h2>
+  <label for="obName">दुकान का नाम *</label><input type="text" id="obName" placeholder="जैसे: श्याम किराना स्टोर">
+  <label for="obAddr">पता / गाँव</label><input type="text" id="obAddr" placeholder="जैसे: मेन बाज़ार, गाँव रामपुर">
+  <label for="obPhone">दुकान का मोबाइल नंबर</label><input type="tel" id="obPhone" maxlength="10" placeholder="जैसे: 9876543210">
+  <label for="obUpi">UPI ID (QR के लिए)</label><input type="text" id="obUpi" autocapitalize="off" placeholder="जैसे: 9876543210@ybl">
+  <label for="obPin">PIN लगाएँ (वैकल्पिक)</label><input type="password" id="obPin" inputmode="numeric" maxlength="4" placeholder="जैसे 4 अंक, खाली भी छोड़ सकते हैं">
+  <input type="password" id="obPin2" inputmode="numeric" maxlength="4" placeholder="वही PIN दोबारा" style="margin-top:8px">
+  <p id="obMsg" style="color:#E53935"></p>
+  <button type="button" class="btn btn-primary btn-block" id="obGo">सेव करें और शुरू करें</button>
+  <button type="button" class="btn btn-outline btn-block" style="margin-top:8px" onclick="document.getElementById('restoreFile').click()">पुराना बैकअप वापस लाएँ</button>
+</div></div>
+<script>
+const ob = (id) => document.getElementById(id);
+function pinUi() {
+  const has = !!state.pin;
+  document.querySelector('[onclick="lockApp()"]').style.display = has ? '' : 'none';
+  ob('oldPinInput').parentElement.style.display = has ? '' : 'none';
+  ob('removePinBtn').style.display = has ? '' : 'none';
+  ob('recBox').style.display = has ? '' : 'none';
+  const change = document.querySelector('[onclick="changePin()"]');
+  change.textContent = has ? 'PIN बदलें' : 'PIN लगाएँ';
+}
+document.querySelector('[onclick="changePin()"]').insertAdjacentHTML('afterend', '<button type="button" id="removePinBtn" class="btn btn-outline btn-block" style="margin-top:8px;color:#E53935">PIN हटाएँ (पुराना PIN भरें)</button>');
+ob('removePinBtn').onclick = () => {
+  if (ob('oldPinInput').value !== state.pin) { showToast('सही पुराना PIN भरें'); return; }
+  state.pin = null; state.noPin = true; delete state.recovery;
+  ob('oldPinInput').value = '';
+  saveState(); pinUi(); renderAll(); showToast('PIN हट गया');
+};
+const obChange = changePin;
+changePin = function () {
+  if (state.pin) { obChange(); return; }
+  const a = ob('newPinInput').value, b = ob('confirmPinInput').value;
+  if (!/^\d{4}$/.test(a) || a !== b) { showToast('दोनों खानों में वही 4 अंक भरें'); return; }
+  state.pin = a; state.noPin = false;
+  ob('newPinInput').value = ob('confirmPinInput').value = '';
+  saveState(); pinUi(); renderAll(); showToast('PIN लग गया');
+};
+const obInit = initPinScreen;
+initPinScreen = function () {
+  obInit();
+  const fresh = !state.pin && !state.settings.setupDone;
+  ob('onboard').style.display = fresh ? '' : 'none';
+  if (fresh || (!state.pin && state.noPin)) ob('pinScreen').classList.add('hidden');
+  pinUi();
+  if (!state.pin && state.noPin) renderAll();
+};
+const obSettings = openSettingsModal;
+openSettingsModal = function () { obSettings(); pinUi(); };
+ob('obGo').onclick = () => {
+  const name = ob('obName').value.trim(), phone = ob('obPhone').value.trim(), upi = ob('obUpi').value.trim();
+  const pin = ob('obPin').value, again = ob('obPin2').value;
+  const bad = !name ? 'दुकान का नाम भरें।' : phone && !/^\d{10}$/.test(phone) ? 'मोबाइल नंबर 10 अंकों का भरें।'
+    : upi && !/^[\w.\-]+@[\w.\-]+$/.test(upi) ? 'UPI ID सही भरें, जैसे 9876543210@ybl' : (pin || again) && (!/^\d{4}$/.test(pin) || pin !== again) ? 'PIN के दोनों खानों में वही 4 अंक भरें, या दोनों खाली छोड़ें।' : '';
+  ob('obMsg').textContent = bad;
+  if (bad) return;
+  Object.assign(state.settings, { shopName: name, shopAddr: ob('obAddr').value.trim(), shopPhone: phone, upi, setupDone: true });
+  state.pin = pin || null; state.noPin = !pin;
+  saveState();
+  ob('onboard').style.display = 'none';
+  ob('pinScreen').classList.add('hidden');
+  ob('obPin').value = ob('obPin2').value = '';
+  pinUi(); renderAll(); showToast('जानकारी सेव हो गई');
+};
+initPinScreen();
+</script>
+<div id="codeScreen" style="display:none;position:fixed;inset:0;z-index:9500;overflow-y:auto;background:rgba(6,12,30,.85);padding:20px" role="dialog" aria-modal="true">
+  <div class="card" style="max-width:380px;margin:40px auto!important;padding:22px;text-align:center">
+    <h2 style="margin:0">आपका रिकवरी कोड</h2>
+    <p id="codeText" style="font-size:36px;font-weight:800;letter-spacing:5px;margin:14px 0;color:#1565FF"></p>
+    <div style="text-align:left;background:#FDE3E2;color:#7F1D1D;border-radius:14px;padding:12px;font-size:14px">
+      <b>चेतावनी</b><br>• यह कोड अभी कागज़ पर लिख लें। यह दोबारा नहीं दिखेगा।<br>• PIN और कोड दोनों भूल गए, तो ऐप नहीं खुलेगा।<br>• यह कोड किसी को न बताएँ। इससे कोई भी आपका PIN बदल सकता है।</div>
+    <label style="display:flex;gap:10px;align-items:center;margin:14px 0;text-align:left"><input type="checkbox" id="codeOk" style="width:22px;min-height:22px;flex:none">मैंने कोड कागज़ पर लिख लिया है</label>
+    <button type="button" class="btn btn-primary btn-block" id="codeDone" disabled>आगे बढ़ें</button>
+  </div>
+</div>
+<script>
+let pendingCode = '';
+function showCodeIfNeeded() {
+  if (!state.pin || state.recovery || pendingCode) return;
+  pendingCode = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1e8).padStart(8, '0');
+  document.getElementById('codeText').textContent = pendingCode;
+  document.getElementById('codeOk').checked = false;
+  document.getElementById('codeDone').disabled = true;
+  document.getElementById('codeScreen').style.display = '';
+}
+document.getElementById('codeOk').onchange = (e) => { document.getElementById('codeDone').disabled = !e.target.checked; };
+document.getElementById('codeDone').onclick = async () => {
+  state.recovery = await hashCode(pendingCode);
+  pendingCode = '';
+  document.getElementById('codeText').textContent = '';
+  document.getElementById('codeScreen').style.display = 'none';
+  saveState();
+  renderDashboard();
+};
+const codeChange = changePin;
+changePin = function () { codeChange(); showCodeIfNeeded(); };
+const codeUnlock = handlePinComplete;
+handlePinComplete = function () {
+  codeUnlock();
+  if (document.getElementById('pinScreen').classList.contains('hidden')) showCodeIfNeeded();
+};
+const codeStart = document.getElementById('obGo').onclick;
+document.getElementById('obGo').onclick = () => { codeStart(); if (document.getElementById('onboard').style.display === 'none') showCodeIfNeeded(); };
+const codeReset = document.getElementById('recGo').onclick;
+document.getElementById('recGo').onclick = async () => {
+  const old = state.pin;
+  await codeReset();
+  // इस्तेमाल हो चुका कोड बंद; अगली बार खुलने पर नया मिलेगा
+  if (state.pin !== old) { delete state.recovery; saveState(); }
+};
+</script>
+<style>
+#obDots{display:flex;gap:6px;margin-bottom:22px}
+#obDots i{flex:1;height:4px;border-radius:2px;background:var(--border,#E2E8F0)}
+#obDots i.on{background:#1565FF}
+.ob-step[hidden]{display:none}
+.ob-step .btn{margin-top:18px}
+#obBack{background:none;border:0;color:#1565FF;font:700 15px Roboto,system-ui,sans-serif;padding:8px 0;margin-bottom:6px}
+</style>
+<script>
+/* पहली बार का फ़ॉर्म: तीन कदम */
+{
+  const box = ob('onboard').firstElementChild;
+  const title = box.querySelector('h2'), msg = ob('obMsg'), done = ob('obGo');
+  const restore = box.querySelector('[onclick*="restoreFile"]');
+  const titles = ['अपनी दुकान बताइए', 'संपर्क और UPI', 'ऐप पर PIN लगाएँ'];
+  const fields = [['obName', 'obAddr'], ['obPhone', 'obUpi'], ['obPin', 'obPin2']];
+  const steps = fields.map((ids) => {
+    const step = document.createElement('div');
+    step.className = 'ob-step';
+    for (const id of ids) {
+      const label = box.querySelector(`label[for="${id}"]`);
+      if (label) step.append(label);
+      step.append(ob(id));
+    }
+    box.insertBefore(step, msg);
+    return step;
+  });
+  done.textContent = 'अगला';
+  steps[2].append(done);
+  let now = 0;
+  const show = (n) => {
+    now = n;
+    steps.forEach((step, i) => { step.hidden = i !== n; });
+    title.textContent = titles[n];
+    msg.textContent = '';
+    ob('obBack').style.visibility = n ? 'visible' : 'hidden';
+    ob('obDots').querySelectorAll('i').forEach((d, i) => d.classList.toggle('on', i <= n));
+    restore.style.display = n ? 'none' : '';
+  };
+  title.insertAdjacentHTML('beforebegin', '<button type="button" id="obBack">वापस</button><div id="obDots"><i></i><i></i><i></i></div>');
+  ob('obBack').onclick = () => show(now - 1);
+  const problem = [
+    () => (ob('obName').value.trim() ? '' : 'दुकान का नाम भरें।'),
+    () => {
+      const phone = ob('obPhone').value.trim(), upi = ob('obUpi').value.trim();
+      if (phone && !/^\d{10}$/.test(phone)) return 'मोबाइल नंबर 10 अंकों का भरें।';
+      return upi && !/^[\w.\-]+@[\w.\-]+$/.test(upi) ? 'UPI ID सही भरें, जैसे 9876543210@ybl' : '';
+    },
+  ];
+  [0, 1].forEach((i) => {
+    const next = document.createElement('button');
+    next.type = 'button'; next.className = 'btn btn-primary btn-block'; next.textContent = 'अगला';
+    next.onclick = () => { const bad = problem[i](); msg.textContent = bad; if (!bad) show(i + 1); };
+    steps[i].append(next);
+    steps[i].addEventListener('keydown', (e) => { if (e.key === 'Enter') next.click(); });
+  });
+  box.addEventListener('input', () => { msg.textContent = ''; });
+  show(0);
+}
+document.getElementById('codeDone').textContent = 'अगला';
+</script>
+<script>
+/* ऐप शुरू से: PIN, दो बार पुष्टि, और पहले बैकअप */
+document.getElementById('recBox').insertAdjacentHTML('afterend', `<details id="resetBox" style="margin:14px 0"><summary style="padding:8px 0;font-weight:700;color:#E53935">ऐप शुरू से चालू करें</summary>
+  <p>इससे सारे ग्राहक, बिल, उधार और सेटिंग <b>मिट जाएँगे</b>। मिटाने से पहले बैकअप फ़ाइल डाउनलोड होगी।</p>
+  <input type="password" id="resetPin" inputmode="numeric" maxlength="4" placeholder="अपना PIN डालें">
+  <button type="button" class="btn btn-danger btn-block" id="resetBtn">सब मिटाकर शुरू से चालू करें</button></details>`);
+{
+  const btn = document.getElementById('resetBtn'), pin = document.getElementById('resetPin');
+  const clear = () => { delete btn.dataset.sure; btn.textContent = 'सब मिटाकर शुरू से चालू करें'; pin.value = ''; document.getElementById('resetBox').open = false; };
+  btn.onclick = () => {
+    if (state.pin && pin.value !== state.pin) { pin.value = ''; showToast('सही PIN डालें'); return; }
+    if (!btn.dataset.sure) { btn.dataset.sure = '1'; btn.textContent = 'पक्का सब मिटाएँ? फिर दबाएँ'; return; }
+    btn.disabled = true;
+    exportBackup();
+    setTimeout(() => { localStorage.removeItem(STORAGE_KEY); location.reload(); }, 1500);
+  };
+  const resetSettings = openSettingsModal;
+  openSettingsModal = function () { resetSettings(); clear(); pin.style.display = state.pin ? '' : 'none'; };
+}
 </script>
 </body>
 </html>
