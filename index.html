@@ -4633,25 +4633,5 @@ document.getElementById('recGo').onclick = async () => {
 }
 document.getElementById('codeDone').textContent = 'अगला';
 </script>
-<script>
-/* ऐप शुरू से: PIN, दो बार पुष्टि, और पहले बैकअप */
-document.getElementById('recBox').insertAdjacentHTML('afterend', `<details id="resetBox" style="margin:14px 0"><summary style="padding:8px 0;font-weight:700;color:#E53935">ऐप शुरू से चालू करें</summary>
-  <p>इससे सारे ग्राहक, बिल, उधार और सेटिंग <b>मिट जाएँगे</b>। मिटाने से पहले बैकअप फ़ाइल डाउनलोड होगी।</p>
-  <input type="password" id="resetPin" inputmode="numeric" maxlength="4" placeholder="अपना PIN डालें">
-  <button type="button" class="btn btn-danger btn-block" id="resetBtn">सब मिटाकर शुरू से चालू करें</button></details>`);
-{
-  const btn = document.getElementById('resetBtn'), pin = document.getElementById('resetPin');
-  const clear = () => { delete btn.dataset.sure; btn.textContent = 'सब मिटाकर शुरू से चालू करें'; pin.value = ''; document.getElementById('resetBox').open = false; };
-  btn.onclick = () => {
-    if (state.pin && pin.value !== state.pin) { pin.value = ''; showToast('सही PIN डालें'); return; }
-    if (!btn.dataset.sure) { btn.dataset.sure = '1'; btn.textContent = 'पक्का सब मिटाएँ? फिर दबाएँ'; return; }
-    btn.disabled = true;
-    exportBackup();
-    setTimeout(() => { localStorage.removeItem(STORAGE_KEY); location.reload(); }, 1500);
-  };
-  const resetSettings = openSettingsModal;
-  openSettingsModal = function () { resetSettings(); clear(); pin.style.display = state.pin ? '' : 'none'; };
-}
-</script>
 </body>
 </html>
