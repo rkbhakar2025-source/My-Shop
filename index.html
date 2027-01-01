@@ -4802,5 +4802,8 @@ document.getElementById('restoreFile').onchange = async (e) => {
 document.querySelectorAll('#restoreFile, [onchange="importBackup(event)"]').forEach((i) => { i.accept = '.pdf,.json,.txt,application/pdf'; });
 document.querySelectorAll('[onclick="exportBackup()"]').forEach((btn) => { if (btn.closest('.modal')) btn.textContent = 'बैकअप PDF डाउनलोड करें'; });
 </script>
+<script>
+document.querySelector('#settingsModal .modal-header').insertAdjacentHTML('afterend', '<p style="text-align:center;margin:0 0 10px;font-size:13px">ऐप संस्करण 35 • बैकअप: PDF</p>');
+</script>
 </body>
 </html>

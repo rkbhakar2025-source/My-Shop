@@ -1,7 +1,8 @@
-const CACHE_NAME = 'my-shop-v33';
+const CACHE_NAME = 'my-shop-v35';
 const CORE = ['./', './index.html', './manifest.json'];
 const LIBS = [
-  './icon.png',
+  './icon-192.png',
+  './icon-512.png',
   'https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js',
   'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js'
 ];
@@ -29,6 +30,21 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET') return;
+  // ऐप का पेज: पहले internet से नया, न मिले तो फ़ोन वाली copy
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      fetch(request, { cache: 'no-store' })
+        .then((res) => {
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy));
+          }
+          return res.ok ? res : caches.match('./index.html');
+        })
+        .catch(() => caches.match('./index.html'))
+    );
+    return;
+  }
   event.respondWith(
     caches.match(request).then((hit) => hit || fetch(request)
       .then((res) => {
