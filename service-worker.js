@@ -1,4 +1,4 @@
-const CACHE_NAME = 'my-shop-v35';
+const CACHE_NAME = 'my-shop-v36';
 const CORE = ['./', './index.html', './manifest.json'];
 const LIBS = [
   './icon-192.png',

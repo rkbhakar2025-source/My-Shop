@@ -4803,7 +4803,25 @@ document.querySelectorAll('#restoreFile, [onchange="importBackup(event)"]').forE
 document.querySelectorAll('[onclick="exportBackup()"]').forEach((btn) => { if (btn.closest('.modal')) btn.textContent = 'बैकअप PDF डाउनलोड करें'; });
 </script>
 <script>
-document.querySelector('#settingsModal .modal-header').insertAdjacentHTML('afterend', '<p style="text-align:center;margin:0 0 10px;font-size:13px">ऐप संस्करण 35 • बैकअप: PDF</p>');
+document.querySelector('#settingsModal .modal-header').insertAdjacentHTML('afterend', '<p style="text-align:center;margin:0 0 10px;font-size:13px">ऐप संस्करण 36 • बैकअप: PDF</p>');
+</script>
+<script>
+/* होम स्क्रीन shortcut: PIN के बाद सीधे चुना हुआ पेज */
+{
+  const page = new URLSearchParams(location.search).get('page');
+  if (['bill', 'customers', 'history'].includes(page)) {
+    const pinScreen = document.getElementById('pinScreen'), form = document.getElementById('onboard');
+    const watch = new MutationObserver(() => go());
+    const go = () => {
+      if (!pinScreen.classList.contains('hidden') || form.style.display !== 'none') return;
+      watch.disconnect();
+      switchTab(page);
+    };
+    watch.observe(pinScreen, { attributes: true });
+    watch.observe(form, { attributes: true });
+    go();
+  }
+}
 </script>
 </body>
 </html>
